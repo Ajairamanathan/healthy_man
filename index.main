@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>NIAN · Social Experience</title>
+  <!-- Font Awesome 6 (free icons) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- Google Fonts (clean modern font) -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #fafafa;
+      color: #262626;
+    }
+
+    /* ----- MAIN LAYOUT (instagram-like) ----- */
+    .app-wrapper {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    /* top navigation bar */
+    .navbar {
+      background-color: #ffffff;
+      border-bottom: 1px solid #dbdbdb;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      padding: 12px 20px;
+    }
+
+    .navbar-container {
+      max-width: 975px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo h1 {
+      font-size: 1.8rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #f58529, #dd2a7b, #8134af);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      letter-spacing: -0.5px;
+    }
+
+    .nav-icons {
+      display: flex;
+      gap: 22px;
+      font-size: 1.6rem;
+    }
+
+    .nav-icons i {
+      cursor: pointer;
+      transition: transform 0.1s ease;
+      color: #262626;
+    }
+
+    .nav-icons i:active {
+      transform: scale(0.94);
+    }
+
+    /* main content grid */
+    .main-grid {
+      max-width: 975px;
+      margin: 30px auto 40px;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: 1fr 320px;
+      gap: 30px;
+    }
+
+    /* left column (feed) */
+    .feed-column {
+      width: 100%;
+    }
+
+    /* stories row */
+    .stories-container {
+      background: white;
+      border: 1px solid #dbdbdb;
+      border-radius: 12px;
+      padding: 16px 12px;
+      margin-bottom: 24px;
+      overflow-x: auto;
+      white-space: nowrap;
+      display: flex;
+      gap: 20px;
+      scrollbar-width: thin;
+    }
+
+    .story-item {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: transform 0.1s;
+    }
+
+    .story-ring {
+      width: 66px;
+      height: 66px;
+      background: linear-gradient(45deg, #f09433, #d62976, #962fbf);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .story-img {
+      width: 62px;
+      height: 62px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid white;
+    }
+
+    .story-username {
+      font-size: 12px;
+      font-weight: 500;
+      color: #262626;
+    }
+
+    /* post card */
+    .post-card {
+      background: white;
+      border: 1px solid #dbdbdb;
+      border-radius: 16px;
+      margin-bottom: 24px;
+      overflow: hidden;
+    }
+
+    .post-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+    }
+
+    .post-user {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .post-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .post-username {
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    .post-options {
+      cursor: pointer;
+      font-size: 18px;
+    }
+
+    .post-image {
+      width: 100%;
+      max-height: 550px;
+      object-fit: cover;
+      background: #efefef;
+    }
+
+    .post-actions {
+      display: flex;
+      justify-content: space-between;
+      padding: 8px 16px 4px;
+      font-size: 24px;
+    }
+
+    .actions-left {
+      display: flex;
+      gap: 18px;
+    }
+
+    .action-icon {
+      cursor: pointer;
+      transition: transform 0.1s;
+    }
+
+    .action-icon:active {
+      transform: scale(0.92);
+    }
+
+    .likes-count {
+      font-weight: 600;
+      font-size: 14px;
+      padding: 0 16px;
+      margin-bottom: 6px;
+    }
+
+    .post-caption {
+      padding: 0 16px 8px;
+      font-size: 14px;
+    }
+
+    .caption-username {
+      font-weight: 600;
+      margin-right: 6px;
+    }
+
+    .comments-section {
+      padding: 0 16px 8px;
+      font-size: 13px;
+    }
+
+    .comment-item {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .comment-user {
+      font-weight: 600;
+    }
+
+    .comment-text {
+      color: #262626;
+    }
+
+    .comment-time {
+      font-size: 10px;
+      color: #8e8e8e;
+      margin-left: 6px;
+    }
+
+    .add-comment {
+      display: flex;
+      align-items: center;
+      border-top: 1px solid #efefef;
+      padding: 10px 16px;
+      gap: 12px;
+    }
+
+    .comment-input {
+      flex: 1;
+      border: none;
+      outline: none;
+      font-size: 14px;
+      padding: 8px 0;
+      background: transparent;
+    }
+
+    .comment-submit {
+      background: none;
+      border: none;
+      color: #0095f6;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* right sidebar */
+    .sidebar-card {
+      background: white;
+      border: 1px solid #dbdbdb;
+      border-radius: 16px;
+      padding: 20px 16px;
+      position: sticky;
+      top: 90px;
+    }
+
+    .profile-summary {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .profile-side-avatar {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .profile-info h4 {
+      font-weight: 600;
+    }
+
+    .profile-info p {
+      color: #8e8e8e;
+      font-size: 12px;
+    }
+
+    .suggestions-header {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 500;
+      margin-bottom: 16px;
+    }
+
+    .suggestion-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .suggestion-details {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .suggestion-avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .follow-btn {
+      background: none;
+      border: none;
+      color: #0095f6;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 12px;
+    }
+
+    /* modal new post */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.6);
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+    }
+
+    .modal-content {
+      background: white;
+      max-width: 480px;
+      width: 90%;
+      border-radius: 20px;
+      overflow: hidden;
+      animation: fadeSlide 0.2s ease;
+    }
+
+    .modal-header {
+      padding: 16px;
+      font-weight: 700;
+      text-align: center;
+      border-bottom: 1px solid #dbdbdb;
+      position: relative;
+    }
+
+    .modal-close {
+      position: absolute;
+      right: 16px;
+      top: 12px;
+      font-size: 24px;
+      cursor: pointer;
+    }
+
+    .modal-body {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    #captionInput {
+      border: 1px solid #dbdbdb;
+      border-radius: 12px;
+      padding: 12px;
+      font-family: inherit;
+      resize: vertical;
+    }
+
+    .file-label {
+      background: #0095f6;
+      color: white;
+      text-align: center;
+      padding: 10px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-weight: 500;
+    }
+
+    #imageUpload {
+      display: none;
+    }
+
+    .create-post-btn {
+      background: #0095f6;
+      border: none;
+      padding: 12px;
+      border-radius: 12px;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(20px);}
+      to { opacity: 1; transform: translateY(0);}
+    }
+
+    /* responsive */
+    @media (max-width: 780px) {
+      .main-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+      .sidebar-card {
+        display: none;
+      }
+      .navbar-container {
+        padding: 0 6px;
+      }
+    }
+
+    .empty-message {
+      text-align: center;
+      color: #8e8e8e;
+      padding: 40px;
+    }
+
+    i.fa-solid, i.fa-regular {
+      pointer-events: auto;
+    }
+
+    .delete-post {
+      color: #ed4956;
+      font-size: 14px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+<div class="app-wrapper">
+  <div class="navbar">
+    <div class="navbar-container">
+      <div class="logo"><h1>📸 NIAN</h1></div>
+      <div class="nav-icons">
+        <i class="fa-solid fa-house" id="navHome"></i>
+        <i class="fa-regular fa-compass" id="navExplore"></i>
+        <i class="fa-regular fa-square-plus" id="navCreate"></i>
+        <i class="fa-regular fa-heart" id="navNotifications"></i>
+        <i class="fa-regular fa-user" id="navProfile"></i>
+      </div>
+    </div>
+  </div>
+
+  <div class="main-grid">
+    <div class="feed-column">
+      <!-- stories row -->
+      <div class="stories-container" id="storiesList"></div>
+      <!-- feed container -->
+      <div id="feedContainer"></div>
+    </div>
+    <div class="sidebar-card">
+      <div class="profile-summary" id="currentUserSidebar">
+        <!-- dynamic from js -->
+      </div>
+      <div class="suggestions-header">
+        <span>Suggestions for you</span>
+        <span style="font-size:12px; cursor:pointer;">See All</span>
+      </div>
+      <div id="suggestionsList"></div>
+    </div>
+  </div>
+</div>
+
+<!-- modal for new post -->
+<div id="postModal" class="modal">
+  <div class="modal-content">
+    <div class="modal-header">
+      Create new post
+      <span class="modal-close" id="closeModalBtn">&times;</span>
+    </div>
+    <div class="modal-body">
+      <label class="file-label">
+        <i class="fa-regular fa-image"></i> Choose image
+        <input type="file" id="imageUpload" accept="image/jpeg, image/png, image/jpg">
+      </label>
+      <textarea rows="3" id="captionInput" placeholder="Write a caption..."></textarea>
+      <button class="create-post-btn" id="publishPostBtn">Share to NIAN</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  // ---------- CURRENT USER ----------
+  const CURRENT_USER = {
+    id: "user_nian",
+    username: "nia_vibes",
+    fullName: "Nia Anderson",
+    avatar: "https://randomuser.me/api/portraits/women/44.jpg"
+  };
+
+  // ---------- INITIAL DATA (sample posts, stories, suggestions) ----------
+  let posts = [];        // will load from localStorage or default
+  let savedPostsSet = new Set(); // store post IDs saved by current user
+
+  // stories data
+  const storiesData = [
+    { id: "story1", username: "nia_vibes", avatar: CURRENT_USER.avatar, storyImg: "https://picsum.photos/id/20/200/300" },
+    { id: "story2", username: "alex_wander", avatar: "https://randomuser.me/api/portraits/men/32.jpg", storyImg: "https://picsum.photos/id/15/200/300" },
+    { id: "story3", username: "nature_flow", avatar: "https://randomuser.me/api/portraits/women/68.jpg", storyImg: "https://picsum.photos/id/104/200/300" },
+    { id: "story4", username: "urban_snap", avatar: "https://randomuser.me/api/portraits/men/45.jpg", storyImg: "https://picsum.photos/id/22/200/300" },
+    { id: "story5", username: "foodie_gram", avatar: "https://randomuser.me/api/portraits/women/90.jpg", storyImg: "https://picsum.photos/id/127/200/300" }
+  ];
+
+  // suggestions users
+  const suggestions = [
+    { username: "marcus_edit", avatar: "https://randomuser.me/api/portraits/men/22.jpg", fullName: "Marcus Chen" },
+    { username: "lily_creative", avatar: "https://randomuser.me/api/portraits/women/33.jpg", fullName: "Lily Rose" },
+    { username: "travelbug", avatar: "https://randomuser.me/api/portraits/men/75.jpg", fullName: "James Traveler" }
+  ];
+
+  // Helper: generate unique id
+  function generateId() {
+    return Date.now() + '-' + Math.random().toString(36).substr(2, 6);
+  }
+
+  // default posts (if no localStorage)
+  function getDefaultPosts() {
+    return [
+      {
+        id: "post1",
+        username: "alex_wander",
+        userAvatar: "https://randomuser.me/api/portraits/men/32.jpg",
+        postImage: "https://picsum.photos/id/1015/800/600",
+        caption: "Sunset therapy 🌅✨",
+        likesCount: 124,
+        likedByCurrentUser: false,
+        comments: [
+          { id: "c1", username: "nia_vibes", text: "So beautiful!" },
+          { id: "c2", username: "travelbug", text: "Where is this?" }
+        ]
+      },
+      {
+        id: "post2",
+        username: "nature_flow",
+        userAvatar: "https://randomuser.me/api/portraits/women/68.jpg",
+        postImage: "https://picsum.photos/id/29/800/600",
+        caption: "Green vibes only 🍃",
+        likesCount: 342,
+        likedByCurrentUser: true,
+        comments: [
+          { id: "c3", username: "nia_vibes", text: "So peaceful 😌" }
+        ]
+      },
+      {
+        id: "post3",
+        username: CURRENT_USER.username,
+        userAvatar: CURRENT_USER.avatar,
+        postImage: "https://picsum.photos/id/169/800/600",
+        caption: "My new favorite spot in town 🎨",
+        likesCount: 87,
+        likedByCurrentUser: false,
+        comments: [
+          { id: "c4", username: "alex_wander", text: "Amazing shot!" }
+        ]
+      },
+      {
+        id: "post4",
+        username: "urban_snap",
+        userAvatar: "https://randomuser.me/api/portraits/men/45.jpg",
+        postImage: "https://picsum.photos/id/96/800/600",
+        caption: "City lights never sleep",
+        likesCount: 210,
+        likedByCurrentUser: false,
+        comments: []
+      }
+    ];
+  }
+
+  // Load/Save helpers
+  function loadData() {
+    const storedPosts = localStorage.getItem("nian_posts");
+    if (storedPosts) {
+      posts = JSON.parse(storedPosts);
+    } else {
+      posts = getDefaultPosts();
+    }
+    const savedIds = localStorage.getItem("nian_saved_posts");
+    if (savedIds) {
+      savedPostsSet = new Set(JSON.parse(savedIds));
+    } else {
+      savedPostsSet = new Set();
+    }
+  }
+
+  function persistPosts() {
+    localStorage.setItem("nian_posts", JSON.stringify(posts));
+  }
+
+  function persistSaved() {
+    localStorage.setItem("nian_saved_posts", JSON.stringify([...savedPostsSet]));
+  }
+
+  // render stories
+  function renderStories() {
+    const container = document.getElementById("storiesList");
+    container.innerHTML = "";
+    storiesData.forEach(story => {
+      const storyDiv = document.createElement("div");
+      storyDiv.className = "story-item";
+      storyDiv.setAttribute("data-story-id", story.id);
+      storyDiv.innerHTML = `
+        <div class="story-ring">
+          <img class="story-img" src="${story.avatar}" alt="story">
+        </div>
+        <span class="story-username">${story.username.slice(0,10)}</span>
+      `;
+      storyDiv.addEventListener("click", () => openStoryViewer(story));
+      container.appendChild(storyDiv);
+    });
+  }
+
+  function openStoryViewer(story) {
+    // Simple story modal simulation
+    const storyModal = document.createElement("div");
+    storyModal.style.position = "fixed";
+    storyModal.style.top = "0";
+    storyModal.style.left = "0";
+    storyModal.style.width = "100%";
+    storyModal.style.height = "100%";
+    storyModal.style.background = "rgba(0,0,0,0.95)";
+    storyModal.style.display = "flex";
+    storyModal.style.alignItems = "center";
+    storyModal.style.justifyContent = "center";
+    storyModal.style.zIndex = "2000";
+    storyModal.style.flexDirection = "column";
+    storyModal.innerHTML = `
+      <div style="position:relative; max-width:90%; text-align:center;">
+        <img src="${story.storyImg}" style="max-width:95%; max-height:80vh; border-radius:20px; border:2px solid white;">
+        <div style="color:white; margin-top:12px; font-weight:600;">@${story.username}</div>
+        <button style="margin-top:18px; background:white; border:none; padding:8px 20px; border-radius:30px; font-weight:bold; cursor:pointer;">Close</button>
+      </div>
+    `;
+    const closeBtn = storyModal.querySelector("button");
+    closeBtn.addEventListener("click", () => storyModal.remove());
+    document.body.appendChild(storyModal);
+  }
+
+  // render feed (posts)
+  function renderFeed() {
+    const feedContainer = document.getElementById("feedContainer");
+    if (!posts.length) {
+      feedContainer.innerHTML = `<div class="empty-message"><i class="fa-regular fa-images"></i> No posts yet. Create your first NIAN post!</div>`;
+      return;
+    }
+    feedContainer.innerHTML = "";
+    posts.forEach(post => {
+      const card = document.createElement("div");
+      card.classList.add("post-card");
+      card.dataset.postId = post.id;
+
+      const isSaved = savedPostsSet.has(post.id);
+      const likeIconClass = post.likedByCurrentUser ? "fa-solid fa-heart" : "fa-regular fa-heart";
+      const likeColor = post.likedByCurrentUser ? "style='color:#ed4956;'" : "";
+      const saveIconClass = isSaved ? "fa-solid fa-bookmark" : "fa-regular fa-bookmark";
+      
+      // delete option only if username matches current user
+      const deleteBtn = (post.username === CURRENT_USER.username) ? `<i class="fa-regular fa-trash-can delete-post" title="Delete post"></i>` : `<i class="fa-regular fa-ellipsis-h"></i>`;
+
+      card.innerHTML = `
+        <div class="post-header">
+          <div class="post-user">
+            <img class="post-avatar" src="${post.userAvatar}" alt="avatar">
+            <span class="post-username">${post.username}</span>
+          </div>
+          <div class="post-options">
+            ${deleteBtn}
+          </div>
+        </div>
+        <img class="post-image" src="${post.postImage}" alt="post image" loading="lazy">
+        <div class="post-actions">
+          <div class="actions-left">
+            <i class="${likeIconClass} action-icon like-btn" ${likeColor} data-id="${post.id}"></i>
+            <i class="fa-regular fa-comment action-icon comment-icon" data-id="${post.id}"></i>
+            <i class="fa-regular fa-paper-plane action-icon"></i>
+          </div>
+          <div>
+            <i class="${saveIconClass} action-icon save-btn" data-id="${post.id}"></i>
+          </div>
+        </div>
+        <div class="likes-count" id="likes-${post.id}">${post.likesCount} likes</div>
+        <div class="post-caption">
+          <span class="caption-username">${post.username}</span> ${post.caption || ""}
+        </div>
+        <div class="comments-section" id="comments-${post.id}">
+          ${renderCommentsHTML(post.comments, post.id)}
+        </div>
+        <div class="add-comment">
+          <input type="text" placeholder="Add a comment..." class="comment-input" id="commentInput-${post.id}">
+          <button class="comment-submit" data-id="${post.id}">Post</button>
+        </div>
+      `;
+      feedContainer.appendChild(card);
+    });
+
+    attachPostEventListeners();
+  }
+
+  function renderCommentsHTML(comments, postId) {
+    if (!comments.length) return '<div style="color:#8e8e8e; font-size:12px;">No comments yet. Be the first!</div>';
+    return comments.map(comment => `
+      <div class="comment-item" data-comment-id="${comment.id}">
+        <span class="comment-user">${comment.username}</span>
+        <span class="comment-text">${escapeHtml(comment.text)}</span>
+      </div>
+    `).join('');
+  }
+
+  function escapeHtml(str) {
+    if(!str) return "";
+    return str.replace(/[&<>]/g, function(m) {
+      if(m === '&') return '&amp;';
+      if(m === '<') return '&lt;';
+      if(m === '>') return '&gt;';
+      return m;
+    });
+  }
+
+  // event delegation for like, save, comment, delete
+  function attachPostEventListeners() {
+    // Like button
+    document.querySelectorAll('.like-btn').forEach(btn => {
+      btn.removeEventListener('click', handleLike);
+      btn.addEventListener('click', handleLike);
+    });
+    // Save button
+    document.querySelectorAll('.save-btn').forEach(btn => {
+      btn.removeEventListener('click', handleSave);
+      btn.addEventListener('click', handleSave);
+    });
+    // Comment submit
+    document.querySelectorAll('.comment-submit').forEach(btn => {
+      btn.removeEventListener('click', handleCommentSubmit);
+      btn.addEventListener('click', handleCommentSubmit);
+    });
+    // Delete post (only shown for current user)
+    document.querySelectorAll('.delete-post').forEach(btn => {
+      btn.removeEventListener('click', handleDeletePost);
+      btn.addEventListener('click', handleDeletePost);
+    });
+    // comment icon scroll to input
+    document.querySelectorAll('.comment-icon').forEach(icon => {
+      icon.removeEventListener('click', focusCommentInput);
+      icon.addEventListener('click', focusCommentInput);
+    });
+    // share icon alert
+    document.querySelectorAll('.fa-paper-plane').forEach(share => {
+      share.removeEventListener('click', () => alert("✨ Share feature coming soon on NIAN!"));
+      share.addEventListener('click', () => alert("✨ Share feature coming soon on NIAN!"));
+    });
+  }
+
+  function handleLike(e) {
+    e.stopPropagation();
+    const icon = e.currentTarget;
+    const postId = icon.dataset.id;
+    const post = posts.find(p => p.id === postId);
+    if (post) {
+      if (post.likedByCurrentUser) {
+        post.likesCount -= 1;
+        post.likedByCurrentUser = false;
+      } else {
+        post.likesCount += 1;
+        post.likedByCurrentUser = true;
+      }
+      persistPosts();
+      renderFeed();   // full refresh keeps consistency
+    }
+  }
+
+  function handleSave(e) {
+    const icon = e.currentTarget;
+    const postId = icon.dataset.id;
+    if (savedPostsSet.has(postId)) {
+      savedPostsSet.delete(postId);
+    } else {
+      savedPostsSet.add(postId);
+    }
+    persistSaved();
+    renderFeed(); // refresh icons
+  }
+
+  function handleCommentSubmit(e) {
+    const btn = e.currentTarget;
+    const postId = btn.dataset.id;
+    const input = document.getElementById(`commentInput-${postId}`);
+    const commentText = input.value.trim();
+    if (commentText === "") return;
+    const post = posts.find(p => p.id === postId);
+    if (post) {
+      const newComment = {
+        id: generateId(),
+        username: CURRENT_USER.username,
+        text: commentText
+      };
+      post.comments.push(newComment);
+      persistPosts();
+      renderFeed();
+    }
+  }
+
+  function handleDeletePost(e) {
+    e.stopPropagation();
+    if (confirm("Delete this post permanently?")) {
+      const postCard = e.currentTarget.closest('.post-card');
+      const postId = postCard.dataset.postId;
+      posts = posts.filter(p => p.id !== postId);
+      persistPosts();
+      renderFeed();
+    }
+  }
+
+  function focusCommentInput(e) {
+    const icon = e.currentTarget;
+    const postCard = icon.closest('.post-card');
+    if (postCard) {
+      const postId = postCard.dataset.postId;
+      const input = document.getElementById(`commentInput-${postId}`);
+      if (input) input.focus();
+    }
+  }
+
+  // create new post (image upload + caption)
+  function createNewPost(imageDataUrl, caption) {
+    const newPost = {
+      id: generateId(),
+      username: CURRENT_USER.username,
+      userAvatar: CURRENT_USER.avatar,
+      postImage: imageDataUrl,
+      caption: caption || "",
+      likesCount: 0,
+      likedByCurrentUser: false,
+      comments: []
+    };
+    posts.unshift(newPost);  // newest first
+    persistPosts();
+    renderFeed();
+  }
+
+  // UI interactions & modal
+  const modal = document.getElementById("postModal");
+  const createBtn = document.getElementById("navCreate");
+  const closeModal = document.getElementById("closeModalBtn");
+  const publishBtn = document.getElementById("publishPostBtn");
+  const imageUploadInput = document.getElementById("imageUpload");
+  let selectedImageBase64 = null;
+
+  createBtn.addEventListener("click", () => {
+    modal.style.display = "flex";
+    selectedImageBase64 = null;
+    document.getElementById("captionInput").value = "";
+    imageUploadInput.value = "";
+  });
+  closeModal.addEventListener("click", () => modal.style.display = "none");
+  window.addEventListener("click", (e) => { if (e.target === modal) modal.style.display = "none"; });
+
+  imageUploadInput.addEventListener("change", (e) => {
+    const file = e.target.files[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onload = function(ev) {
+        selectedImageBase64 = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    } else {
+      selectedImageBase64 = null;
+    }
+  });
+
+  publishBtn.addEventListener("click", () => {
+    if (!selectedImageBase64) {
+      alert("Please select an image first!");
+      return;
+    }
+    const caption = document.getElementById("captionInput").value;
+    createNewPost(selectedImageBase64, caption);
+    modal.style.display = "none";
+    selectedImageBase64 = null;
+    imageUploadInput.value = "";
+  });
+
+  // right sidebar: current user + suggestions
+  function renderSidebar() {
+    const sidebarUser = document.getElementById("currentUserSidebar");
+    sidebarUser.innerHTML = `
+      <img class="profile-side-avatar" src="${CURRENT_USER.avatar}" alt="avatar">
+      <div class="profile-info">
+        <h4>${CURRENT_USER.username}</h4>
+        <p>${CURRENT_USER.fullName}</p>
+      </div>
+    `;
+    const suggestionsDiv = document.getElementById("suggestionsList");
+    suggestionsDiv.innerHTML = "";
+    suggestions.forEach(sug => {
+      const sugEl = document.createElement("div");
+      sugEl.className = "suggestion-item";
+      sugEl.innerHTML = `
+        <div class="suggestion-details">
+          <img class="suggestion-avatar" src="${sug.avatar}" alt="sug">
+          <div><strong>${sug.username}</strong><p style="font-size:10px; color:gray;">Followed by nia_vibes</p></div>
+        </div>
+        <button class="follow-btn">Follow</button>
+      `;
+      const followBtn = sugEl.querySelector(".follow-btn");
+      followBtn.addEventListener("click", () => alert(`🤝 You followed @${sug.username} (demo)`));
+      suggestionsDiv.appendChild(sugEl);
+    });
+  }
+
+  // home/explore notifications demo actions
+  document.getElementById("navHome").addEventListener("click", () => { window.scrollTo({top:0, behavior:"smooth"}); });
+  document.getElementById("navExplore").addEventListener("click", () => alert("🔍 Explore trending moments on NIAN!"));
+  document.getElementById("navNotifications").addEventListener("click", () => alert("❤️ Notifications: new likes and comments will appear here."));
+  document.getElementById("navProfile").addEventListener("click", () => alert(`👤 @${CURRENT_USER.username} · ${posts.filter(p => p.username === CURRENT_USER.username).length} posts`));
+
+  // initialize app
+  function init() {
+    loadData();
+    renderStories();
+    renderFeed();
+    renderSidebar();
+  }
+
+  init();
+</script>
+</body>
+</html>
